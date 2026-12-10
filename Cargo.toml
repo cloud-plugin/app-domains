@@ -1,0 +1,26 @@
+[package]
+name = "spitzli-app-domains"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+getrandom.workspace = true
+hex = "0.4"
+hickory-resolver = { version = "0.26.3", default-features = false, features = ["tokio"] }
+provider.workspace = true
+serde.workspace = true
+spitzli-domain.workspace = true
+spitzli-storage.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+wire.workspace = true
+yaml_serde.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true

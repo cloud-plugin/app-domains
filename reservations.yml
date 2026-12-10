@@ -1,0 +1,7 @@
+name: app-domains
+kind: extension
+version: 0.1.0
+requires:
+  - installation: hosting
+    kind: hosting
+    version: "*"
