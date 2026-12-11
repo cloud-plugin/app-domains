@@ -2,7 +2,7 @@
 
 ![Plugin icon](assets/icon.svg)
 
-> Embedded Greenfield plugin that binds to a hosting provider with the domain-routes capability. The tagged catalog release and its admission schema are pending.
+The source release supplies the embedded App Domains plugin for Greenfield Core.
 
 Hostname reservations, DNS ownership verification and route reconciliation for
 Spitzli Cloud. Licensed under Apache-2.0.
@@ -60,3 +60,5 @@ run these checks against that Core revision before releasing.
 The initial extraction was qualified in the `feat/refactor` working tree on
 10 December 2026. Its Core changes must be published before a fresh remote
 Core checkout can reproduce that integrated build.
+
+Use a Core distribution built with App Domains. The manifest requires an approved hosting binding with the domain_routes capability. The local reservation profile and the routing worker retain their separate configuration. The release lock records the tested Core revision and the exact plugin source.
