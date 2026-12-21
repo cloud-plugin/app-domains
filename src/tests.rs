@@ -24,7 +24,13 @@ fn proof_matches_one_complete_txt_record_for_the_exact_owner() {
     let name = Name::from_ascii("_spitzli-verify.customer.test.").unwrap();
     let other = Name::from_ascii("_spitzli-verify.unrelated.test.").unwrap();
     let value = "spitzli-verification=verify-me";
-    let record = |name, values| Record::from_rdata(name, 60, RData::TXT(TXT::new(values)));
+    let record = |name, values: Vec<String>| {
+        Record::from_rdata(
+            name,
+            60,
+            RData::TXT(TXT::try_new(values.into_iter().map(String::into_bytes)).unwrap()),
+        )
+    };
     assert!(contains_proof(
         &[record(
             name.clone(),
@@ -70,7 +76,7 @@ async fn resolver_checks_fresh_txt_on_the_configured_local_port() {
             answer.add_answer(Record::from_rdata(
                 owner,
                 60,
-                RData::TXT(TXT::new(vec![value.into()])),
+                RData::TXT(TXT::try_from(value.to_owned()).unwrap()),
             ));
             socket
                 .send_to(&answer.to_vec().unwrap(), remote)
